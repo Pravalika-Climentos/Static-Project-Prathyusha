@@ -1,0 +1,189 @@
+/* ==========================================================================
+   CLIMENTOS — Core interactions (nav, mega menu, forms, UI widgets)
+   ========================================================================== */
+(function(){
+  "use strict";
+
+  document.addEventListener("DOMContentLoaded", function(){
+
+    /* ---------- Preloader ---------- */
+    var loader = document.getElementById("loader");
+    if(loader){
+      window.addEventListener("load", function(){
+        setTimeout(function(){ loader.classList.add("hide"); }, 400);
+      });
+      // Fallback in case 'load' already fired
+      setTimeout(function(){ loader.classList.add("hide"); }, 2500);
+    }
+
+    /* ---------- Scroll progress bar ---------- */
+    var progress = document.getElementById("scroll-progress");
+    function updateProgress(){
+      if(!progress) return;
+      var h = document.documentElement;
+      var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      progress.style.width = (isFinite(scrolled) ? scrolled : 0) + "%";
+    }
+    document.addEventListener("scroll", updateProgress, {passive:true});
+    updateProgress();
+
+    /* ---------- Sticky header on scroll ---------- */
+    var header = document.getElementById("site-header");
+    function toggleHeader(){
+      if(!header) return;
+      if(window.scrollY > 40){ header.classList.add("scrolled"); }
+      else{ header.classList.remove("scrolled"); }
+    }
+    document.addEventListener("scroll", toggleHeader, {passive:true});
+    toggleHeader();
+
+    /* ---------- Back to top ---------- */
+    var backToTop = document.getElementById("back-to-top");
+    function toggleBackToTop(){
+      if(!backToTop) return;
+      backToTop.classList.toggle("show", window.scrollY > 500);
+    }
+    document.addEventListener("scroll", toggleBackToTop, {passive:true});
+    if(backToTop){
+      backToTop.addEventListener("click", function(){
+        window.scrollTo({top:0, behavior:"smooth"});
+      });
+    }
+
+    /* ---------- Floating CTA ---------- */
+    var floatCta = document.getElementById("floating-cta");
+    if(floatCta){
+      setTimeout(function(){
+        function toggleFloat(){ floatCta.classList.toggle("show", window.scrollY > 700); }
+        document.addEventListener("scroll", toggleFloat, {passive:true});
+        toggleFloat();
+      }, 300);
+    }
+
+    /* ---------- Mobile nav ---------- */
+    var navToggle = document.querySelector(".nav-toggle");
+    var mobileNav = document.querySelector(".mobile-nav");
+    var backdrop = document.querySelector(".nav-backdrop");
+    var mobileClose = document.querySelector(".mobile-close");
+
+    function openMobile(){
+      if(mobileNav) mobileNav.classList.add("open");
+      if(backdrop) backdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+    function closeMobile(){
+      if(mobileNav) mobileNav.classList.remove("open");
+      if(backdrop) backdrop.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+    if(navToggle) navToggle.addEventListener("click", openMobile);
+    if(mobileClose) mobileClose.addEventListener("click", closeMobile);
+    if(backdrop) backdrop.addEventListener("click", closeMobile);
+
+    document.querySelectorAll(".mobile-nav li.has-children > a").forEach(function(a){
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        a.parentElement.classList.toggle("open");
+      });
+    });
+
+    /* ---------- Button ripple ---------- */
+    document.querySelectorAll(".btn").forEach(function(btn){
+      btn.addEventListener("click", function(e){
+        var rect = btn.getBoundingClientRect();
+        var ripple = document.createElement("span");
+        ripple.className = "ripple";
+        var size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + "px";
+        ripple.style.left = (e.clientX - rect.left - size/2) + "px";
+        ripple.style.top = (e.clientY - rect.top - size/2) + "px";
+        btn.appendChild(ripple);
+        setTimeout(function(){ ripple.remove(); }, 650);
+      });
+    });
+
+    /* ---------- FAQ accordion ---------- */
+    document.querySelectorAll(".faq-item").forEach(function(item){
+      var q = item.querySelector(".faq-q");
+      var a = item.querySelector(".faq-a");
+      if(!q || !a) return;
+      q.addEventListener("click", function(){
+        var isOpen = item.classList.contains("open");
+        item.closest(".faq-list").querySelectorAll(".faq-item").forEach(function(other){
+          other.classList.remove("open");
+          other.querySelector(".faq-a").style.maxHeight = null;
+        });
+        if(!isOpen){
+          item.classList.add("open");
+          a.style.maxHeight = a.scrollHeight + "px";
+        }
+      });
+    });
+
+    /* ---------- Testimonial slider ---------- */
+    var testiSlides = document.querySelector(".testi-slides");
+    if(testiSlides){
+      var slides = testiSlides.children;
+      var total = slides.length;
+      var idx = 0;
+      var dots = document.querySelectorAll(".testi-dots span");
+      function go(i){
+        idx = (i + total) % total;
+        testiSlides.style.transform = "translateX(-" + (idx*100) + "%)";
+        dots.forEach(function(d,di){ d.classList.toggle("active", di===idx); });
+      }
+      document.querySelectorAll(".testi-nav .next").forEach(function(b){ b.addEventListener("click", function(){ go(idx+1); }); });
+      document.querySelectorAll(".testi-nav .prev").forEach(function(b){ b.addEventListener("click", function(){ go(idx-1); }); });
+      dots.forEach(function(d,di){ d.addEventListener("click", function(){ go(di); }); });
+      go(0);
+      setInterval(function(){ go(idx+1); }, 6000);
+    }
+
+    /* ---------- Filter tabs (portfolio / tech) ---------- */
+    document.querySelectorAll("[data-filter-group]").forEach(function(group){
+      var buttons = group.querySelectorAll("[data-filter]");
+      var targetSel = group.getAttribute("data-filter-group");
+      var items = document.querySelectorAll(targetSel + " [data-cat]");
+      buttons.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          buttons.forEach(function(b){ b.classList.remove("active"); });
+          btn.classList.add("active");
+          var f = btn.getAttribute("data-filter");
+          items.forEach(function(it){
+            var show = f === "all" || it.getAttribute("data-cat") === f;
+            it.style.display = show ? "" : "none";
+          });
+        });
+      });
+    });
+
+    /* ---------- Contact / newsletter forms ---------- */
+    document.querySelectorAll("form[data-validate]").forEach(function(form){
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        var valid = true;
+        form.querySelectorAll("[required]").forEach(function(field){
+          if(!field.value.trim()){ valid = false; field.style.borderColor = "#f43f5e"; }
+          else{ field.style.borderColor = ""; }
+        });
+        var msg = form.querySelector(".form-msg");
+        if(valid){
+          if(msg){
+            msg.textContent = "Thank you! Your message has been received — our team will reach out within one business day.";
+            msg.classList.add("success");
+          }
+          form.reset();
+        } else if(msg){
+          msg.textContent = "Please fill in all required fields.";
+          msg.classList.remove("success");
+        }
+      });
+    });
+
+    /* ---------- Current year ---------- */
+    document.querySelectorAll(".cur-year").forEach(function(el){
+      el.textContent = new Date().getFullYear();
+    });
+
+  });
+})();
