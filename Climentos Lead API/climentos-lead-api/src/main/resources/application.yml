@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: climentos-lead-api
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/climentos_lead_db
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: climentos00@gmail.com
+    password: lokzzpzsglpohfdl
+
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+application:
+  email:
+    from: climentos00@gmail.com
+    admin: pravalika.rajendra@gmail.com
+    company-name: Climentos Technologies
+
+server:
+  port: 8080

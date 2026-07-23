@@ -187,3 +187,66 @@
 
   });
 })();
+const form = document.getElementById("contactForm");
+
+if (form) {
+
+    form.addEventListener("submit", async function (e) {
+
+        e.preventDefault();
+
+        const data = {
+            fullName: form.fullName.value,
+            email: form.email.value,
+            phone: form.phone.value,
+            companyName: form.companyName.value,
+            country: form.country.value,
+             budget: form.budget.value,
+            serviceRequired: form.serviceRequired.value,
+            subject: form.subject.value,
+            message: form.message.value
+        };
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/api/v1/leads",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                }
+            );
+
+            const result = await response.json();
+
+            if (response.ok) {
+
+                alert(
+                    "Thank you!\n\nReference No: "
+                    + result.data.referenceNo
+                );
+
+                form.reset();
+
+            } else {
+
+                alert(result.message);
+
+                console.log(result);
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Unable to contact server.");
+
+        }
+
+    });
+
+}
