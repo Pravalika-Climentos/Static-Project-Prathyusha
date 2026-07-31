@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+<defs>
+<filter id="blur"><feGaussianBlur stdDeviation="10"/></filter>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#7df9ff" stop-opacity=".9"/>
+<stop offset="100%" stop-color="#00d9ff" stop-opacity=".2"/>
+</linearGradient>
+</defs>
+<g filter="url(#blur)" fill="none" stroke="url(#glow)" stroke-linecap="round">
+<path d="M400 930 C390 820 382 730 392 650 C402 560 430 500 420 430 C410 360 392 300 400 180" stroke-width="58"/>
+<g stroke-width="26">
+<path d="M405 610 C330 560 290 500 250 430"/>
+<path d="M408 560 C500 520 560 450 610 370"/>
+<path d="M398 470 C320 430 270 350 220 280"/>
+<path d="M414 430 C490 390 560 310 610 220"/>
+<path d="M400 330 C360 250 340 180 320 110"/>
+<path d="M404 300 C450 220 500 150 540 90"/>
+</g>
+</g>
+</svg>

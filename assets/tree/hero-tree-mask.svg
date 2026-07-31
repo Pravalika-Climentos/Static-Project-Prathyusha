@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+<defs>
+  <mask id="sapMask">
+    <rect width="800" height="1000" fill="black"/>
+    <g stroke="white" stroke-linecap="round" fill="none">
+      <path d="M400 930 C390 820 382 730 392 650 C402 560 430 500 420 430 C410 360 392 300 400 180" stroke-width="28"/>
+      <g stroke-width="12">
+        <path d="M405 610 C330 560 290 500 250 430"/>
+        <path d="M408 560 C500 520 560 450 610 370"/>
+        <path d="M398 470 C320 430 270 350 220 280"/>
+        <path d="M414 430 C490 390 560 310 610 220"/>
+        <path d="M400 330 C360 250 340 180 320 110"/>
+        <path d="M404 300 C450 220 500 150 540 90"/>
+      </g>
+    </g>
+  </mask>
+</defs>
+
+<rect width="800" height="1000" fill="black"/>
+<rect width="800" height="1000" fill="white" mask="url(#sapMask)"/>
+</svg>

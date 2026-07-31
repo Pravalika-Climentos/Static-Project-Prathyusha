@@ -156,29 +156,55 @@
         });
       });
     });
+// ======================================
+// SERVICES PINNED SLIDER
+// ======================================
+if(typeof gsap!=="undefined"){
 
-    /* ---------- Contact / newsletter forms ---------- */
-    document.querySelectorAll("form[data-validate]").forEach(function(form){
-      form.addEventListener("submit", function(e){
-        e.preventDefault();
-        var valid = true;
-        form.querySelectorAll("[required]").forEach(function(field){
-          if(!field.value.trim()){ valid = false; field.style.borderColor = "#f43f5e"; }
-          else{ field.style.borderColor = ""; }
-        });
-        var msg = form.querySelector(".form-msg");
-        if(valid){
-          if(msg){
-            msg.textContent = "Thank you! Your message has been received — our team will reach out within one business day.";
-            msg.classList.add("success");
-          }
-          form.reset();
-        } else if(msg){
-          msg.textContent = "Please fill in all required fields.";
-          msg.classList.remove("success");
-        }
-      });
-    });
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.utils.toArray(".service-card").forEach((card,i)=>{
+
+gsap.from(card,{
+
+opacity:0,
+
+y:100,
+
+duration:1,
+
+ease:"power3.out",
+
+scrollTrigger:{
+
+trigger:card,
+
+start:"top 80%",
+
+toggleActions:"play none none reverse"
+
+}
+
+});
+
+});
+
+ScrollTrigger.create({
+
+trigger:".sticky-services",
+
+start:"top 100",
+
+end:"bottom bottom",
+
+pin:true,
+
+pinSpacing:true
+
+});
+
+}
+   
 
     /* ---------- Current year ---------- */
     document.querySelectorAll(".cur-year").forEach(function(el){
@@ -250,3 +276,32 @@ if (form) {
     });
 
 }
+const links = document.querySelectorAll(".service-progress a");
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            links.forEach(link=>link.classList.remove("is-active"));
+
+            const active = document.querySelector(
+                '.service-progress a[href="#'+entry.target.id+'"]'
+            );
+
+            if(active){
+                active.classList.add("is-active");
+            }
+
+        }
+
+    });
+
+},{
+    rootMargin:"-30% 0px -60% 0px"
+});
+
+document.querySelectorAll(".service-card").forEach(card=>{
+    observer.observe(card);
+});

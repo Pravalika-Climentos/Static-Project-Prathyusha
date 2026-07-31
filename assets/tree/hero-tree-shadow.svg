@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+<defs>
+<filter id="shadowBlur"><feGaussianBlur stdDeviation="12"/></filter>
+<linearGradient id="shadowGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#000814" stop-opacity=".35"/>
+<stop offset="100%" stop-color="#000000" stop-opacity=".7"/>
+</linearGradient>
+</defs>
+<g filter="url(#shadowBlur)" fill="none" stroke="url(#shadowGrad)" stroke-linecap="round">
+<path d="M415 940 C405 830 397 740 407 660 C417 570 445 510 435 440 C425 370 407 310 415 190" stroke-width="54"/>
+<g stroke-width="22">
+<path d="M420 620 C345 570 305 510 265 440"/>
+<path d="M423 570 C515 530 575 460 625 380"/>
+<path d="M413 480 C335 440 285 360 235 290"/>
+<path d="M429 440 C505 400 575 320 625 230"/>
+<path d="M415 340 C375 260 355 190 335 120"/>
+<path d="M419 310 C465 230 515 160 555 100"/>
+</g>
+<g stroke-width="18">
+<path d="M407 930 C350 960 305 970 255 990"/>
+<path d="M423 930 C480 960 535 970 595 990"/>
+</g>
+</g>
+</svg>

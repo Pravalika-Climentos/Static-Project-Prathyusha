@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900">
+
+    <g fill="none" stroke="#7b5b36" stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- Roots -->
+
+        <path stroke-width="9" d="M400 700 C390 735 365 760 330 790"></path>
+
+        <path stroke-width="9" d="M400 700 C405 740 430 770 470 805"></path>
+
+        <path stroke-width="9" d="M395 700 C355 730 315 745 280 770"></path>
+
+        <path stroke-width="9" d="M405 700 C445 730 485 745 520 770"></path>
+
+        <path stroke-width="9" d="M400 700 C400 760 398 790 395 835"></path>
+
+        <!-- Trunk -->
+
+        <path stroke-width="18" d="M400 700
+                 C392 630 392 560 397 490
+                 C401 390 405 310 400 220"></path>
+
+        <!-- Branches -->
+
+        <path stroke-width="11" d="M398 320
+                 C350 280
+                 295 240
+                 225 205"></path>
+
+        <path stroke-width="11" d="M401 320
+                 C455 285
+                 520 245
+                 585 205"></path>
+
+        <path stroke-width="11" d="M398 390
+                 C335 370
+                 265 345
+                 185 330"></path>
+
+        <path stroke-width="11" d="M402 390
+                 C465 370
+                 540 345
+                 620 330"></path>
+
+        <path stroke-width="11" d="M399 250
+                 C385 190
+                 360 150
+                 325 120"></path>
+
+        <path stroke-width="11" d="M401 250
+                 C420 190
+                 445 150
+                 480 120"></path>
+
+        <!-- Small Branches -->
+
+        <path stroke-width="7" d="M225 205
+                 C185 180
+                 155 155
+                 125 120"></path>
+
+        <path stroke-width="7" d="M585 205
+                 C625 180
+                 655 155
+                 685 120"></path>
+
+        <path stroke-width="7" d="M185 330
+                 C145 330
+                 110 310
+                 80 285"></path>
+
+        <path stroke-width="7" d="M620 330
+                 C660 330
+                 695 310
+                 720 285"></path>
+
+        <path stroke-width="7" d="M325 120
+                 C300 90
+                 275 70
+                 245 50"></path>
+
+        <path stroke-width="7" d="M480 120
+                 C510 90
+                 535 70
+                 565 50"></path>
+
+    </g>
+
+    <!-- Nodes -->
+
+    <g fill="#0f1b3d" stroke="#22d3ee" stroke-width="4">
+
+        <circle cx="245" cy="50" r="18"></circle>
+        <circle cx="565" cy="50" r="18"></circle>
+
+        <circle cx="125" cy="120" r="18"></circle>
+        <circle cx="685" cy="120" r="18"></circle>
+
+        <circle cx="80" cy="285" r="18"></circle>
+        <circle cx="720" cy="285" r="18"></circle>
+
+        <circle cx="330" cy="95" r="16"></circle>
+        <circle cx="470" cy="95" r="16"></circle>
+
+    </g>
+
+</svg>
